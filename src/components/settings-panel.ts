@@ -75,8 +75,8 @@ export function createSettingsPanel(): {
     return drawer.querySelectorAll<HTMLButtonElement>('.preset-btn')
   }
 
-  function getCustomUrlInput(): HTMLInputElement {
-    return drawer.querySelector<HTMLInputElement>('#custom-url')!
+  function getCustomUrlInput(): HTMLInputElement | null {
+    return drawer.querySelector<HTMLInputElement>('#custom-url')
   }
 
   function updatePresetHighlights(activeUrl: string): void {
@@ -96,29 +96,35 @@ export function createSettingsPanel(): {
       const url = btn.dataset['url']
       if (!url) return
       appState.baseUrl.set(url)
-      getCustomUrlInput().value = url
+      const urlInput = getCustomUrlInput()
+      if (urlInput) urlInput.value = url
       updatePresetHighlights(url)
       toast.success('Backend URL updated')
     })
   })
 
   const customUrlInput = getCustomUrlInput()
-  function applyCustomUrl(): void {
-    const val = customUrlInput.value.trim()
-    if (!val) return
-    appState.baseUrl.set(val)
-    updatePresetHighlights(val)
-    toast.success('Backend URL updated')
+  if (customUrlInput) {
+    const urlInputEl: HTMLInputElement = customUrlInput
+    const applyCustomUrl = (): void => {
+      const val = urlInputEl.value.trim()
+      if (!val) return
+      appState.baseUrl.set(val)
+      updatePresetHighlights(val)
+      toast.success('Backend URL updated')
+    }
+    urlInputEl.addEventListener('blur', applyCustomUrl)
+    urlInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') applyCustomUrl()
+    })
   }
-  customUrlInput.addEventListener('blur', applyCustomUrl)
-  customUrlInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') applyCustomUrl()
-  })
 
-  const apiKeyInput = drawer.querySelector<HTMLInputElement>('#api-key-input')!
-  apiKeyInput.addEventListener('input', () => {
-    appState.apiKey.set(apiKeyInput.value)
-  })
+  const apiKeyInput = drawer.querySelector<HTMLInputElement>('#api-key-input')
+  if (apiKeyInput) {
+    apiKeyInput.addEventListener('input', () => {
+      appState.apiKey.set(apiKeyInput.value)
+    })
+  }
 
   // Subscribe to baseUrl changes from outside
   appState.baseUrl.subscribe(() => {
@@ -126,7 +132,7 @@ export function createSettingsPanel(): {
     updatePresetHighlights(newUrl)
     const input = getCustomUrlInput()
     // Only update input if not currently focused to avoid disrupting typing
-    if (document.activeElement !== input) {
+    if (input && document.activeElement !== input) {
       input.value = newUrl
     }
   })
