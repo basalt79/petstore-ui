@@ -247,7 +247,7 @@ export function mount(container: HTMLElement): void {
   currentContainer = container
 
   container.innerHTML = `
-    <div class="max-w-7xl mx-auto">
+    <div class="max-w-7xl mx-auto animate-fade-in">
       <h2 class="text-xl font-semibold text-white mb-6">Store</h2>
 
       <!-- Inventory Summary -->

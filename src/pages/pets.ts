@@ -340,7 +340,7 @@ export function mount(container: HTMLElement): void {
   currentFilter = 'all'
 
   container.innerHTML = `
-    <div class="max-w-7xl mx-auto">
+    <div class="max-w-7xl mx-auto animate-fade-in">
       <div class="flex items-center justify-between mb-6">
         <h2 class="text-xl font-semibold text-white">Pets</h2>
         <button id="add-pet-btn" class="bg-violet-500 hover:bg-violet-400 text-white font-medium rounded-lg px-4 py-2 text-sm transition-colors flex items-center gap-2">
