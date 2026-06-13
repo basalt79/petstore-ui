@@ -62,6 +62,10 @@ export async function del(path: string): Promise<ApiResult<never>> {
   return request<never>(path, { method: 'DELETE', headers: buildHeaders(false) }, true)
 }
 
+export async function getEmpty(path: string): Promise<ApiResult<never>> {
+  return request<never>(path, { method: 'GET', headers: buildHeaders(false) }, true)
+}
+
 export async function postForm<T>(path: string, formData: FormData): Promise<ApiResult<T>> {
   // No Content-Type header — browser sets multipart/form-data with boundary automatically
   return request<T>(path, {
@@ -69,4 +73,20 @@ export async function postForm<T>(path: string, formData: FormData): Promise<Api
     headers: buildHeaders(false),
     body: formData,
   })
+}
+
+export async function getText(path: string): Promise<ApiResult<string>> {
+  const url = appState.baseUrl.get() + path
+  let response: Response
+  try {
+    response = await fetch(url, { method: 'GET', headers: buildHeaders(false) })
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    return { data: null, error: `Network error: ${msg}` }
+  }
+  if (!response.ok) {
+    return { data: null, error: `HTTP ${response.status}: ${response.statusText}` }
+  }
+  const text = await response.text()
+  return { data: text, error: null }
 }
