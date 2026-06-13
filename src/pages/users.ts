@@ -1,6 +1,5 @@
 import { createUser, getUserByName, updateUser, deleteUser, login, logout } from '../api/users'
 import type { User } from '../api/users'
-import { badge } from '../components/badge'
 import { toast } from '../components/toast'
 import { openModal, closeAllModals } from '../components/modal'
 import { buildTable, buildTableSkeleton, buildCardList } from '../components/table'
@@ -52,9 +51,9 @@ const INPUT_CLS =
 
 function userStatusBadge(userStatus: number | undefined): string {
   if (userStatus === 1) {
-    return badge('active')
+    return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/30">Active</span>'
   }
-  return badge('inactive')
+  return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/10 text-white/40">Inactive</span>'
 }
 
 // ---------------------------------------------------------------------------
