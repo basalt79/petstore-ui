@@ -13,6 +13,7 @@ function buildHeaders(includeJson: boolean): HeadersInit {
 async function request<T>(
   path: string,
   init: RequestInit,
+  skipBody = false,
 ): Promise<ApiResult<T>> {
   const url = appState.baseUrl.get() + path
   let response: Response
@@ -25,7 +26,15 @@ async function request<T>(
   if (!response.ok) {
     return { data: null, error: `HTTP ${response.status}: ${response.statusText}` }
   }
-  const data = (await response.json()) as T
+  if (skipBody) {
+    return { data: null as T, error: null }
+  }
+  let data: T
+  try {
+    data = await response.json() as T
+  } catch {
+    return { data: null, error: 'Invalid JSON response' }
+  }
   return { data, error: null }
 }
 
@@ -50,19 +59,7 @@ export async function put<T>(path: string, body?: unknown): Promise<ApiResult<T>
 }
 
 export async function del(path: string): Promise<ApiResult<never>> {
-  const url = appState.baseUrl.get() + path
-  const headers = buildHeaders(false)
-  let response: Response
-  try {
-    response = await fetch(url, { method: 'DELETE', headers })
-  } catch (err) {
-    const msg = err instanceof Error ? err.message : String(err)
-    return { data: null, error: `Network error: ${msg}` }
-  }
-  if (!response.ok) {
-    return { data: null, error: `HTTP ${response.status}: ${response.statusText}` }
-  }
-  return { data: null as never, error: null }
+  return request<never>(path, { method: 'DELETE', headers: buildHeaders(false) }, true)
 }
 
 export async function postForm<T>(path: string, formData: FormData): Promise<ApiResult<T>> {
