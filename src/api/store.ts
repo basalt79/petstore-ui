@@ -3,8 +3,8 @@ import type { ApiResult } from '../lib/api'
 
 export type OrderStatus = 'placed' | 'approved' | 'delivered'
 export type Order = {
-  id: number
-  petId: number
+  id: string
+  petId: string
   quantity: number
   shipDate?: string
   status?: OrderStatus
@@ -20,10 +20,10 @@ export function placeOrder(order: Omit<Order, 'id'>): Promise<ApiResult<Order>> 
   return post<Order>('/store/order', order)
 }
 
-export function getOrderById(id: number): Promise<ApiResult<Order>> {
+export function getOrderById(id: string): Promise<ApiResult<Order>> {
   return get<Order>(`/store/order/${id}`)
 }
 
-export function deleteOrder(id: number): Promise<ApiResult<never>> {
+export function deleteOrder(id: string): Promise<ApiResult<never>> {
   return del(`/store/order/${id}`)
 }

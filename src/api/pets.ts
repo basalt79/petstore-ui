@@ -2,10 +2,10 @@ import { get, post, put, del, postForm } from '../lib/api'
 import type { ApiResult } from '../lib/api'
 
 export type PetStatus = 'available' | 'pending' | 'sold'
-export type Category = { id: number; name: string }
-export type Tag = { id: number; name: string }
+export type Category = { id: string; name: string }
+export type Tag = { id: string; name: string }
 export type Pet = {
-  id: number
+  id: string
   name: string
   category?: Category
   photoUrls: string[]
@@ -31,7 +31,7 @@ export async function getPetsByStatus(status: PetStatus | 'all'): Promise<ApiRes
   return { data: [...(a.data ?? []), ...(p.data ?? []), ...(s.data ?? [])], error: null }
 }
 
-export function getPetById(id: number): Promise<ApiResult<Pet>> {
+export function getPetById(id: string): Promise<ApiResult<Pet>> {
   return get<Pet>(`/pet/${id}`)
 }
 
@@ -43,11 +43,11 @@ export function updatePet(pet: Pet): Promise<ApiResult<Pet>> {
   return put<Pet>('/pet', pet)
 }
 
-export function deletePet(id: number): Promise<ApiResult<never>> {
+export function deletePet(id: string): Promise<ApiResult<never>> {
   return del(`/pet/${id}`)
 }
 
-export function uploadPetImage(id: number, file: File): Promise<ApiResult<unknown>> {
+export function uploadPetImage(id: string, file: File): Promise<ApiResult<unknown>> {
   const formData = new FormData()
   formData.append('file', file)
   return postForm<unknown>(`/pet/${id}/uploadImage`, formData)

@@ -2,7 +2,7 @@ import { get, post, put, del, getText, getEmpty } from '../lib/api'
 import type { ApiResult } from '../lib/api'
 
 export type User = {
-  id?: number
+  id?: string
   username: string
   firstName?: string
   lastName?: string

@@ -124,9 +124,9 @@ function parseForm(form: HTMLFormElement): Omit<Pet, 'id'> {
   const photoUrl = (data.get('photoUrl') as string).trim()
   const statusVal = (data.get('status') as string).trim() as PetStatus
 
-  const category = categoryStr ? { id: 0, name: categoryStr } : undefined
+  const category = categoryStr ? { id: "0", name: categoryStr } : undefined
   const tags = tagsStr
-    ? tagsStr.split(',').map((t) => ({ id: 0, name: t.trim() })).filter((t) => t.name.length > 0)
+    ? tagsStr.split(',').map((t) => ({ id: "0", name: t.trim() })).filter((t) => t.name.length > 0)
     : []
   const photoUrls = photoUrl ? [photoUrl] : []
 
@@ -172,13 +172,13 @@ function handleListClick(listEl: HTMLElement, e: MouseEvent): void {
   const uploadBtn = target.closest('.upload-btn') as HTMLElement | null
 
   if (editBtn) {
-    openEditModal(Number(editBtn.dataset['id']), listEl)
+    openEditModal(editBtn.dataset["id"] ?? "", listEl)
   } else if (deleteBtn) {
-    const id = Number(deleteBtn.dataset['id'])
+    const id = deleteBtn.dataset["id"] ?? ""
     const pet = loadedPets.find((p) => p.id === id)
     openDeleteModal(id, pet?.name ?? String(id), listEl)
   } else if (uploadBtn) {
-    openUploadModal(Number(uploadBtn.dataset['id']), listEl)
+    openUploadModal(uploadBtn.dataset["id"] ?? "", listEl)
   }
 }
 
@@ -210,7 +210,7 @@ function openAddModal(listEl: HTMLElement): void {
   })
 }
 
-function openEditModal(id: number, listEl: HTMLElement): void {
+function openEditModal(id: string, listEl: HTMLElement): void {
   // Open modal immediately with a loading state, then fill once data arrives
   const modal = openModal({
     title: 'Edit Pet',
@@ -249,7 +249,7 @@ function openEditModal(id: number, listEl: HTMLElement): void {
   })
 }
 
-function openDeleteModal(id: number, name: string, listEl: HTMLElement): void {
+function openDeleteModal(id: string, name: string, listEl: HTMLElement): void {
   const modal = openModal({
     title: 'Delete Pet',
     body: `<p class="text-white/70">Delete pet '<strong class="text-white">${escHtml(name)}</strong>'? This cannot be undone.</p>`,
@@ -273,7 +273,7 @@ function openDeleteModal(id: number, name: string, listEl: HTMLElement): void {
   })
 }
 
-function openUploadModal(id: number, listEl: HTMLElement): void {
+function openUploadModal(id: string, listEl: HTMLElement): void {
   const modal = openModal({
     title: 'Upload Image',
     body: `

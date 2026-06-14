@@ -9,6 +9,19 @@ import type { Column } from '../components/table'
 let abortController: AbortController | null = null
 let currentContainer: HTMLElement | null = null
 
+// Track order IDs in sessionStorage — the Petstore API has no list-all endpoint
+function getKnownOrderIds(): string[] {
+  const stored = sessionStorage.getItem('known_order_ids')
+  return stored ? (JSON.parse(stored) as string[]) : []
+}
+function addKnownOrderId(id: string): void {
+  const list = getKnownOrderIds()
+  if (!list.includes(id)) sessionStorage.setItem('known_order_ids', JSON.stringify([...list, id]))
+}
+function removeKnownOrderId(id: string): void {
+  sessionStorage.setItem('known_order_ids', JSON.stringify(getKnownOrderIds().filter((x) => x !== id)))
+}
+
 // ---------------------------------------------------------------------------
 // Columns definition
 // ---------------------------------------------------------------------------
@@ -123,9 +136,8 @@ async function loadInventory(inventoryEl: HTMLElement): Promise<void> {
 async function loadOrders(listEl: HTMLElement): Promise<void> {
   listEl.innerHTML = buildTableSkeleton(7, 5)
 
-  const results = await Promise.all(
-    Array.from({ length: 20 }, (_, i) => getOrderById(i + 1)),
-  )
+  const ids = getKnownOrderIds()
+  const results = await Promise.all(ids.map((id) => getOrderById(id)))
   const orders = results.filter((r) => r.data !== null).map((r) => r.data!)
 
   const isMobile = window.innerWidth < 768
@@ -145,7 +157,7 @@ function handleListClick(listEl: HTMLElement, e: MouseEvent): void {
   const deleteBtn = target.closest('.delete-order-btn') as HTMLElement | null
 
   if (deleteBtn) {
-    const id = Number(deleteBtn.dataset['id'])
+    const id = deleteBtn.dataset["id"] ?? ""
     openDeleteModal(id, listEl)
   }
 }
@@ -201,15 +213,16 @@ function openAddModal(listEl: HTMLElement, inventoryEl: HTMLElement): void {
     if (!form || !form.reportValidity()) return
 
     const data = new FormData(form)
-    const petId = Number(data.get('petId'))
+    const petId = String(data.get('petId') ?? '')
     const quantity = Number(data.get('quantity'))
     const status = (data.get('status') as string) as Order['status']
 
-    const { error } = await placeOrder({ petId, quantity, status })
+    const { data: newOrder, error } = await placeOrder({ petId, quantity, status })
     if (error !== null) {
       toast.error(error)
       return
     }
+    if (newOrder?.id) addKnownOrderId(String(newOrder.id))
     modal.close()
     toast.success('Order placed successfully')
     void loadOrders(listEl)
@@ -217,7 +230,7 @@ function openAddModal(listEl: HTMLElement, inventoryEl: HTMLElement): void {
   })
 }
 
-function openDeleteModal(id: number, listEl: HTMLElement): void {
+function openDeleteModal(id: string, listEl: HTMLElement): void {
   const modal = openModal({
     title: 'Delete Order',
     body: `<p class="text-white/70">Delete order <strong class="text-white">#${id}</strong>? This cannot be undone.</p>`,
@@ -232,6 +245,7 @@ function openDeleteModal(id: number, listEl: HTMLElement): void {
       toast.error(error)
       return
     }
+    removeKnownOrderId(id)
     modal.close()
     toast.success(`Order #${id} deleted`)
     void loadOrders(listEl)

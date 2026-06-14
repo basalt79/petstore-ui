@@ -2,6 +2,13 @@ import { appState } from '../state/app'
 
 export type ApiResult<T> = { data: T; error: null } | { data: null; error: string }
 
+// JSON integers larger than Number.MAX_SAFE_INTEGER (2^53-1) lose precision when
+// parsed as JS numbers. Convert any 16+ digit integer value to a string first.
+const LARGE_INT_RE = /([:\[,])\s*(-?\d{16,})(?=[,\}\]\s])/g
+function safeParseJson<T>(text: string): T {
+  return JSON.parse(text.replace(LARGE_INT_RE, '$1 "$2"')) as T
+}
+
 function buildHeaders(includeJson: boolean): HeadersInit {
   const headers: Record<string, string> = {}
   const key = appState.apiKey.get()
@@ -31,7 +38,8 @@ async function request<T>(
   }
   let data: T
   try {
-    data = await response.json() as T
+    const text = await response.text()
+    data = safeParseJson<T>(text)
   } catch {
     return { data: null, error: 'Invalid JSON response' }
   }
