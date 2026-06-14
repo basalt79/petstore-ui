@@ -43,7 +43,7 @@ function escHtml(str: string): string {
 }
 
 const INPUT_CLS =
-  'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50'
+  'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/40'
 
 // ---------------------------------------------------------------------------
 // Status badge for users (numeric userStatus)
@@ -219,7 +219,7 @@ function openAddModal(listEl: HTMLElement): void {
   const modal = openModal({
     title: 'Add User',
     body: userFormHtml(),
-    footer: formFooter('Save', 'bg-violet-500 hover:bg-violet-400'),
+    footer: formFooter('Save', 'bg-emerald-600 hover:bg-emerald-500'),
   })
 
   const panel = modal.container
@@ -263,7 +263,7 @@ function openEditModal(username: string, listEl: HTMLElement): void {
   const modal = openModal({
     title: 'Edit User',
     body: `<div class="text-white/50 py-4 text-center">Loading…</div>`,
-    footer: formFooter('Save', 'bg-violet-500 hover:bg-violet-400'),
+    footer: formFooter('Save', 'bg-emerald-600 hover:bg-emerald-500'),
   })
 
   const panel = modal.container
@@ -363,7 +363,7 @@ function loginSectionHtml(): string {
           <label class="text-xs text-white/50">Password</label>
           <input type="password" id="login-password" class="${INPUT_CLS}" placeholder="password" style="width:180px">
         </div>
-        <button id="login-btn" class="bg-violet-500 hover:bg-violet-400 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">Login</button>
+        <button id="login-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium px-4 py-2 rounded-lg transition-colors">Login</button>
         <button id="logout-btn" class="bg-white/10 hover:bg-white/15 text-white/70 hover:text-white text-sm px-4 py-2 rounded-lg border border-white/10 transition-colors">Logout</button>
         <div id="session-token" class="text-xs text-emerald-400 font-mono max-w-xs truncate"></div>
       </div>
@@ -416,7 +416,7 @@ export function mount(container: HTMLElement): void {
     <div class="max-w-7xl mx-auto animate-fade-in">
       <div class="flex items-center justify-between mb-6">
         <h2 class="text-xl font-semibold text-white">Users</h2>
-        <button id="add-user-btn" class="bg-violet-500 hover:bg-violet-400 text-white font-medium rounded-lg px-4 py-2 text-sm transition-colors flex items-center gap-2">
+        <button id="add-user-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg px-4 py-2 text-sm transition-colors flex items-center gap-2">
           <span>+</span><span>Add User</span>
         </button>
       </div>

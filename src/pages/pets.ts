@@ -51,7 +51,7 @@ const columns: Column<Pet>[] = [
       `<div class="flex items-center gap-1">` +
       `<button class="edit-btn text-white/50 hover:text-white transition-colors p-1" data-id="${pet.id}" title="Edit">✏️</button>` +
       `<button class="delete-btn text-white/50 hover:text-rose-400 transition-colors p-1" data-id="${pet.id}" title="Delete">🗑️</button>` +
-      `<button class="upload-btn text-white/50 hover:text-violet-400 transition-colors p-1" data-id="${pet.id}" title="Upload Image">📷</button>` +
+      `<button class="upload-btn text-white/50 hover:text-emerald-400 transition-colors p-1" data-id="${pet.id}" title="Upload Image">📷</button>` +
       `</div>`,
   },
 ]
@@ -71,23 +71,23 @@ function petFormHtml(pet?: Pet): string {
     <form id="pet-form" class="flex flex-col gap-4">
       <div>
         <label class="text-sm text-white/70 block mb-1">Name *</label>
-        <input type="text" name="name" required value="${escHtml(name)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50">
+        <input type="text" name="name" required value="${escHtml(name)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/40">
       </div>
       <div>
         <label class="text-sm text-white/70 block mb-1">Category</label>
-        <input type="text" name="category" placeholder="e.g. Dogs" value="${escHtml(category)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50">
+        <input type="text" name="category" placeholder="e.g. Dogs" value="${escHtml(category)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/40">
       </div>
       <div>
         <label class="text-sm text-white/70 block mb-1">Tags (comma-separated)</label>
-        <input type="text" name="tags" placeholder="e.g. fluffy, cute" value="${escHtml(tags)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50">
+        <input type="text" name="tags" placeholder="e.g. fluffy, cute" value="${escHtml(tags)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/40">
       </div>
       <div>
         <label class="text-sm text-white/70 block mb-1">Photo URL</label>
-        <input type="text" name="photoUrl" placeholder="https://..." value="${escHtml(photoUrl)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50">
+        <input type="text" name="photoUrl" placeholder="https://..." value="${escHtml(photoUrl)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/40">
       </div>
       <div>
         <label class="text-sm text-white/70 block mb-1">Status</label>
-        <select name="status" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-violet-500/50 bg-[#302b63]">
+        <select name="status" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-500/40 bg-[#0d1a0f]">
           <option value="available"${status === 'available' ? ' selected' : ''}>Available</option>
           <option value="pending"${status === 'pending' ? ' selected' : ''}>Pending</option>
           <option value="sold"${status === 'sold' ? ' selected' : ''}>Sold</option>
@@ -100,7 +100,7 @@ function petFormHtml(pet?: Pet): string {
 function petFormFooter(): string {
   return `
     <button id="cancel-btn" class="px-4 py-2 rounded-lg border border-white/10 text-white/70 hover:text-white text-sm transition-colors">Cancel</button>
-    <button id="save-btn" class="px-4 py-2 rounded-lg bg-violet-500 hover:bg-violet-400 text-white text-sm font-medium transition-colors">Save</button>
+    <button id="save-btn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium transition-colors">Save</button>
   `
 }
 
@@ -279,12 +279,12 @@ function openUploadModal(id: number, listEl: HTMLElement): void {
     body: `
       <div class="flex flex-col gap-3">
         <label class="text-sm text-white/70">Select an image file</label>
-        <input id="image-file" type="file" accept="image/*" class="text-sm text-white/70 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-sm file:bg-violet-500/30 file:text-violet-300 hover:file:bg-violet-500/50 file:cursor-pointer cursor-pointer">
+        <input id="image-file" type="file" accept="image/*" class="text-sm text-white/70 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-sm file:bg-emerald-500/20 file:text-emerald-300 hover:file:bg-emerald-500/30 file:cursor-pointer cursor-pointer">
       </div>
     `,
     footer: `
       <button id="cancel-btn" class="px-4 py-2 rounded-lg border border-white/10 text-white/70 hover:text-white text-sm transition-colors">Cancel</button>
-      <button id="upload-btn" class="px-4 py-2 rounded-lg bg-violet-500 hover:bg-violet-400 text-white text-sm font-medium transition-colors">Upload</button>
+      <button id="upload-btn" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium transition-colors">Upload</button>
     `,
   })
 
@@ -324,7 +324,7 @@ const TABS: FilterTab[] = [
 function renderTabs(activeValue: PetStatus | 'all'): string {
   return TABS.map((tab) => {
     const isActive = tab.value === activeValue
-    const activeClass = 'bg-violet-500/30 text-violet-300 border-violet-500/50'
+    const activeClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
     const inactiveClass = 'bg-white/5 text-white/60 border-white/10 hover:bg-white/10'
     return `<button class="tab-btn px-4 py-2 rounded-lg border text-sm font-medium transition-colors cursor-pointer ${isActive ? activeClass : inactiveClass}" data-filter="${tab.value}">${tab.label}</button>`
   }).join('')
@@ -343,7 +343,7 @@ export function mount(container: HTMLElement): void {
     <div class="max-w-7xl mx-auto animate-fade-in">
       <div class="flex items-center justify-between mb-6">
         <h2 class="text-xl font-semibold text-white">Pets</h2>
-        <button id="add-pet-btn" class="bg-violet-500 hover:bg-violet-400 text-white font-medium rounded-lg px-4 py-2 text-sm transition-colors flex items-center gap-2">
+        <button id="add-pet-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg px-4 py-2 text-sm transition-colors flex items-center gap-2">
           <span>+</span><span>Add Pet</span>
         </button>
       </div>

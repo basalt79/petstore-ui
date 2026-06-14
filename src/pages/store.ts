@@ -85,7 +85,7 @@ function renderInventoryCards(inventory: Inventory): string {
 
   const cards: InventoryCard[] = [
     ...INVENTORY_CARDS,
-    { key: '__total__', label: 'Total', color: 'text-violet-400' },
+    { key: '__total__', label: 'Total', color: 'text-emerald-400' },
   ]
 
   return cards
@@ -155,7 +155,7 @@ function handleListClick(listEl: HTMLElement, e: MouseEvent): void {
 // ---------------------------------------------------------------------------
 
 const INPUT_CLS =
-  'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50'
+  'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/40'
 
 function orderFormHtml(): string {
   return `
@@ -170,7 +170,7 @@ function orderFormHtml(): string {
       </div>
       <div>
         <label class="text-sm text-white/70 block mb-1">Status</label>
-        <select name="status" class="${INPUT_CLS} bg-[#302b63]">
+        <select name="status" class="${INPUT_CLS} bg-[#0d1a0f]">
           <option value="placed">Placed</option>
           <option value="approved">Approved</option>
           <option value="delivered">Delivered</option>
@@ -191,7 +191,7 @@ function openAddModal(listEl: HTMLElement, inventoryEl: HTMLElement): void {
   const modal = openModal({
     title: 'Add Order',
     body: orderFormHtml(),
-    footer: modalFooter('Save', 'bg-violet-500 hover:bg-violet-400'),
+    footer: modalFooter('Save', 'bg-emerald-600 hover:bg-emerald-500'),
   })
 
   const panel = modal.container
@@ -258,7 +258,7 @@ export function mount(container: HTMLElement): void {
       <!-- Orders section -->
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-base font-semibold text-white">Orders</h3>
-        <button id="add-order-btn" class="bg-violet-500 hover:bg-violet-400 text-white font-medium rounded-lg px-4 py-2 text-sm transition-colors flex items-center gap-2">
+        <button id="add-order-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-medium rounded-lg px-4 py-2 text-sm transition-colors flex items-center gap-2">
           <span>+</span><span>Add Order</span>
         </button>
       </div>

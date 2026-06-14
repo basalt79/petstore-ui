@@ -27,7 +27,7 @@ const app = document.getElementById('app')!
 
 // Outer wrapper — full-screen gradient background
 const wrapper = document.createElement('div')
-wrapper.className = 'min-h-screen bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e]'
+wrapper.className = 'min-h-screen bg-gradient-to-br from-[#060a06] via-[#0d1a0f] to-[#060a06]'
 
 // ── Sidebar ──────────────────────────────────────────────────────────────────
 const sidebar = document.createElement('aside')
