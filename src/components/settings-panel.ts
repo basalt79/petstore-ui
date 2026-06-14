@@ -34,7 +34,7 @@ export function createSettingsPanel(): {
 
   // --- Backdrop ---
   const backdrop = document.createElement('div')
-  backdrop.className = 'fixed inset-0 z-20 bg-black/20 backdrop-blur-sm hidden'
+  backdrop.className = 'fixed inset-0 z-20 bg-black/20 pointer-events-none hidden'
 
   // --- Drawer ---
   const drawer = document.createElement('div')
@@ -161,8 +161,16 @@ export function createSettingsPanel(): {
     }
   }
 
-  triggerBtn.addEventListener('click', toggle)
-  backdrop.addEventListener('click', close)
+  triggerBtn.addEventListener('click', (e) => {
+    e.stopPropagation()
+    toggle()
+  })
+
+  document.addEventListener('click', (e) => {
+    if (isOpen && !drawer.contains(e.target as Node)) {
+      close()
+    }
+  })
 
   return { toggle, open, close, element: triggerBtn }
 }
