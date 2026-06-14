@@ -25,7 +25,7 @@ const columns: Column<Pet>[] = [
     header: 'Name',
     render: (pet) => {
       const thumb = pet.photoBase64
-        ? `<img src="data:image/jpeg;base64,${pet.photoBase64}" class="w-8 h-8 rounded object-cover flex-shrink-0" alt="">`
+        ? `<img src="data:image/jpeg;base64,${pet.photoBase64}" data-id="${pet.id}" class="pet-photo-thumb w-8 h-8 rounded object-cover flex-shrink-0 cursor-pointer hover:ring-2 hover:ring-emerald-400 transition-all" alt="${escHtml(pet.name)}">`
         : `<span class="w-8 h-8 rounded bg-white/10 flex-shrink-0 inline-flex items-center justify-center text-white/20 text-xs">🐾</span>`
       return `<div class="flex items-center gap-2">${thumb}<span class="font-medium text-white">${escHtml(pet.name)}</span></div>`
     },
@@ -167,11 +167,16 @@ async function loadPets(listEl: HTMLElement, status: 'available' | 'pending' | '
 // Action delegation handler — attached once on the listEl element
 function handleListClick(listEl: HTMLElement, e: MouseEvent): void {
   const target = e.target as HTMLElement
+  const photoThumb = target.closest('.pet-photo-thumb') as HTMLElement | null
   const editBtn = target.closest('.edit-btn') as HTMLElement | null
   const deleteBtn = target.closest('.delete-btn') as HTMLElement | null
   const uploadBtn = target.closest('.upload-btn') as HTMLElement | null
 
-  if (editBtn) {
+  if (photoThumb) {
+    const id = photoThumb.dataset.id ?? ''
+    const pet = loadedPets.find((p) => p.id === id)
+    if (pet?.photoBase64) openPhotoModal(pet)
+  } else if (editBtn) {
     openEditModal(editBtn.dataset.id ?? '', listEl)
   } else if (deleteBtn) {
     const id = deleteBtn.dataset.id ?? ''
@@ -180,6 +185,22 @@ function handleListClick(listEl: HTMLElement, e: MouseEvent): void {
   } else if (uploadBtn) {
     openUploadModal(uploadBtn.dataset.id ?? '', listEl)
   }
+}
+
+function openPhotoModal(pet: Pet): void {
+  openModal({
+    title: escHtml(pet.name),
+    width: 'max-w-2xl',
+    body: `
+      <div class="flex items-center justify-center">
+        <img
+          src="data:image/jpeg;base64,${pet.photoBase64}"
+          alt="${escHtml(pet.name)}"
+          class="max-w-full max-h-[70vh] rounded-xl object-contain"
+        >
+      </div>
+    `,
+  })
 }
 
 // ---------------------------------------------------------------------------
