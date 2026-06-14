@@ -7,7 +7,7 @@ export function badge(status: BadgeStatus): string {
   const base = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium'
 
   let colorClasses: string
-  switch (status) {
+  switch (status.toLowerCase()) {
     case 'available':
     case 'approved':
       colorClasses = 'bg-emerald-500/20 text-emerald-300 ring-1 ring-emerald-500/30'
@@ -26,5 +26,6 @@ export function badge(status: BadgeStatus): string {
       colorClasses = 'bg-white/10 text-white/70'
   }
 
-  return `<span class="${base} ${colorClasses}">${status}</span>`
+  const label = status.charAt(0).toUpperCase() + status.slice(1).toLowerCase()
+  return `<span class="${base} ${colorClasses}">${label}</span>`
 }

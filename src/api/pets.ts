@@ -1,19 +1,21 @@
-import { get, post, put, del, postForm } from '../lib/api'
+import { get, post, put, del, postBinary } from '../lib/api'
 import type { ApiResult } from '../lib/api'
 
-export type PetStatus = 'available' | 'pending' | 'sold'
+// Backend returns uppercase (AVAILABLE/PENDING/SOLD); we accept both cases.
+// badge() and filter tabs normalise to lowercase internally.
+export type PetStatus = 'available' | 'pending' | 'sold' | 'AVAILABLE' | 'PENDING' | 'SOLD'
 export type Category = { id: string; name: string }
 export type Tag = { id: string; name: string }
 export type Pet = {
   id: string
   name: string
   category?: Category
-  photoUrls: string[]
+  photoBase64?: string
   tags?: Tag[]
   status?: PetStatus
 }
 
-export async function getPetsByStatus(status: PetStatus | 'all'): Promise<ApiResult<Pet[]>> {
+export async function getPetsByStatus(status: 'available' | 'pending' | 'sold' | 'all'): Promise<ApiResult<Pet[]>> {
   if (status !== 'all') {
     return get<Pet[]>(`/pet/findByStatus?status=${status}`)
   }
@@ -47,8 +49,7 @@ export function deletePet(id: string): Promise<ApiResult<never>> {
   return del(`/pet/${id}`)
 }
 
-export function uploadPetImage(id: string, file: File): Promise<ApiResult<unknown>> {
-  const formData = new FormData()
-  formData.append('file', file)
-  return postForm<unknown>(`/pet/${id}/uploadImage`, formData)
+export async function uploadPetImage(id: string, file: File): Promise<ApiResult<unknown>> {
+  const buffer = await file.arrayBuffer()
+  return postBinary<unknown>(`/pet/${id}/uploadImage`, buffer)
 }

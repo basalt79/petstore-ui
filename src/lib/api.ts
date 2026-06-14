@@ -83,6 +83,26 @@ export async function postForm<T>(path: string, formData: FormData): Promise<Api
   })
 }
 
+export async function postBinary<T>(path: string, data: ArrayBuffer | Blob): Promise<ApiResult<T>> {
+  const url = appState.baseUrl.get() + path
+  const headers = { ...buildHeaders(false) as Record<string, string>, 'Content-Type': 'application/octet-stream' }
+  let response: Response
+  try {
+    response = await fetch(url, { method: 'POST', headers, body: data })
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err)
+    return { data: null, error: `Network error: ${msg}` }
+  }
+  if (!response.ok) return { data: null, error: `HTTP ${response.status}: ${response.statusText}` }
+  let result: T
+  try {
+    result = safeParseJson<T>(await response.text())
+  } catch {
+    return { data: null, error: 'Invalid JSON response' }
+  }
+  return { data: result, error: null }
+}
+
 export async function getText(path: string): Promise<ApiResult<string>> {
   const url = appState.baseUrl.get() + path
   let response: Response

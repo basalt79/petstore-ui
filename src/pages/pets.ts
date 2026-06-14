@@ -8,7 +8,7 @@ import type { Column } from '../components/table'
 
 let abortController: AbortController | null = null
 let currentContainer: HTMLElement | null = null
-let currentFilter: PetStatus | 'all' = 'all'
+let currentFilter: 'available' | 'pending' | 'sold' | 'all' = 'all'
 
 // ---------------------------------------------------------------------------
 // Columns definition
@@ -23,7 +23,12 @@ const columns: Column<Pet>[] = [
   {
     key: 'name',
     header: 'Name',
-    render: (pet) => `<span class="font-medium text-white">${pet.name}</span>`,
+    render: (pet) => {
+      const thumb = pet.photoBase64
+        ? `<img src="data:image/jpeg;base64,${pet.photoBase64}" class="w-8 h-8 rounded object-cover flex-shrink-0" alt="">`
+        : `<span class="w-8 h-8 rounded bg-white/10 flex-shrink-0 inline-flex items-center justify-center text-white/20 text-xs">🐾</span>`
+      return `<div class="flex items-center gap-2">${thumb}<span class="font-medium text-white">${escHtml(pet.name)}</span></div>`
+    },
   },
   {
     key: 'category',
@@ -64,8 +69,7 @@ function petFormHtml(pet?: Pet): string {
   const name = pet?.name ?? ''
   const category = pet?.category?.name ?? ''
   const tags = (pet?.tags ?? []).map((t) => t.name).join(', ')
-  const photoUrl = pet?.photoUrls[0] ?? ''
-  const status = pet?.status ?? 'available'
+  const status = (pet?.status ?? 'available').toLowerCase()
 
   return `
     <form id="pet-form" class="flex flex-col gap-4">
@@ -80,10 +84,6 @@ function petFormHtml(pet?: Pet): string {
       <div>
         <label class="text-sm text-white/70 block mb-1">Tags (comma-separated)</label>
         <input type="text" name="tags" placeholder="e.g. fluffy, cute" value="${escHtml(tags)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/40">
-      </div>
-      <div>
-        <label class="text-sm text-white/70 block mb-1">Photo URL</label>
-        <input type="text" name="photoUrl" placeholder="https://..." value="${escHtml(photoUrl)}" class="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/40">
       </div>
       <div>
         <label class="text-sm text-white/70 block mb-1">Status</label>
@@ -121,16 +121,14 @@ function parseForm(form: HTMLFormElement): Omit<Pet, 'id'> {
   const name = (data.get('name') as string).trim()
   const categoryStr = (data.get('category') as string).trim()
   const tagsStr = (data.get('tags') as string).trim()
-  const photoUrl = (data.get('photoUrl') as string).trim()
   const statusVal = (data.get('status') as string).trim() as PetStatus
 
   const category = categoryStr ? { id: "0", name: categoryStr } : undefined
   const tags = tagsStr
     ? tagsStr.split(',').map((t) => ({ id: "0", name: t.trim() })).filter((t) => t.name.length > 0)
     : []
-  const photoUrls = photoUrl ? [photoUrl] : []
 
-  return { name, category, tags, photoUrls, status: statusVal }
+  return { name, category, tags, status: statusVal }
 }
 
 // ---------------------------------------------------------------------------
@@ -140,7 +138,7 @@ function parseForm(form: HTMLFormElement): Omit<Pet, 'id'> {
 // Track currently loaded pets for delete-name lookup
 let loadedPets: Pet[] = []
 
-async function loadPets(listEl: HTMLElement, status: PetStatus | 'all'): Promise<void> {
+async function loadPets(listEl: HTMLElement, status: 'available' | 'pending' | 'sold' | 'all'): Promise<void> {
   listEl.innerHTML = buildTableSkeleton(6, 5)
 
   const { data, error } = await getPetsByStatus(status)
@@ -364,7 +362,7 @@ export function mount(container: HTMLElement): void {
   filterTabsEl.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest('.tab-btn') as HTMLElement | null
     if (!btn) return
-    const filter = btn.dataset['filter'] as PetStatus | 'all'
+    const filter = btn.dataset['filter'] as 'available' | 'pending' | 'sold' | 'all'
     if (filter === currentFilter) return
     currentFilter = filter
     filterTabsEl.innerHTML = renderTabs(currentFilter)
