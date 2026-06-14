@@ -11,8 +11,7 @@ export function openModal(options: ModalOptions): { close(): void; container: HT
 
   // Overlay
   const overlay = document.createElement('div')
-  overlay.className =
-    'fixed inset-0 z-40 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4'
+  overlay.className = 'fixed inset-0 z-40 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4'
   overlay.style.opacity = '0'
   overlay.style.transition = 'opacity 200ms ease'
 

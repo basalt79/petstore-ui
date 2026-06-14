@@ -1,11 +1,11 @@
 import './style.css'
-import { signal, effect } from './lib/signal'
-import { router } from './lib/router'
-import { appState } from './state/app'
 import { createSettingsPanel } from './components/settings-panel'
+import { router } from './lib/router'
+import { effect, signal } from './lib/signal'
 import { mount as mountPets, unmount as unmountPets } from './pages/pets'
 import { mount as mountStore, unmount as unmountStore } from './pages/store'
 import { mount as mountUsers, unmount as unmountUsers } from './pages/users'
+import { appState } from './state/app'
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -152,7 +152,7 @@ applyResponsiveSidebar()
 // ---------------------------------------------------------------------------
 
 const NAV_ROUTES = [
-  { path: '/pets',  label: 'Pets',  icon: '🐾' },
+  { path: '/pets', label: 'Pets', icon: '🐾' },
   { path: '/store', label: 'Store', icon: '🏪' },
   { path: '/users', label: 'Users', icon: '👥' },
 ] as const
@@ -220,7 +220,7 @@ appState.baseUrl.subscribe(() => {
 // Router wiring
 // ---------------------------------------------------------------------------
 
-router.on('/pets',  { mount: mountPets,  unmount: unmountPets  })
+router.on('/pets', { mount: mountPets, unmount: unmountPets })
 router.on('/store', { mount: mountStore, unmount: unmountStore })
 router.on('/users', { mount: mountUsers, unmount: unmountUsers })
 

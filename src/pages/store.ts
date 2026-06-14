@@ -1,10 +1,10 @@
-import { getInventory, placeOrder, getOrderById, deleteOrder } from '../api/store'
-import type { Order, Inventory } from '../api/store'
+import type { Inventory, Order } from '../api/store'
+import { deleteOrder, getInventory, getOrderById, placeOrder } from '../api/store'
 import { badge } from '../components/badge'
-import { toast } from '../components/toast'
-import { openModal, closeAllModals } from '../components/modal'
-import { buildTable, buildTableSkeleton, buildCardList } from '../components/table'
+import { closeAllModals, openModal } from '../components/modal'
 import type { Column } from '../components/table'
+import { buildCardList, buildTable, buildTableSkeleton } from '../components/table'
+import { toast } from '../components/toast'
 
 let abortController: AbortController | null = null
 let currentContainer: HTMLElement | null = null
@@ -89,17 +89,14 @@ type InventoryCard = {
 
 const INVENTORY_CARDS: InventoryCard[] = [
   { key: 'available', label: 'Available', color: 'text-emerald-400' },
-  { key: 'pending',   label: 'Pending',   color: 'text-amber-400'  },
-  { key: 'sold',      label: 'Sold',      color: 'text-rose-400'   },
+  { key: 'pending', label: 'Pending', color: 'text-amber-400' },
+  { key: 'sold', label: 'Sold', color: 'text-rose-400' },
 ]
 
 function renderInventoryCards(inventory: Inventory): string {
   const total = Object.values(inventory).reduce((sum, n) => sum + n, 0)
 
-  const cards: InventoryCard[] = [
-    ...INVENTORY_CARDS,
-    { key: '__total__', label: 'Total', color: 'text-emerald-400' },
-  ]
+  const cards: InventoryCard[] = [...INVENTORY_CARDS, { key: '__total__', label: 'Total', color: 'text-emerald-400' }]
 
   return cards
     .map((card) => {
@@ -157,7 +154,7 @@ function handleListClick(listEl: HTMLElement, e: MouseEvent): void {
   const deleteBtn = target.closest('.delete-order-btn') as HTMLElement | null
 
   if (deleteBtn) {
-    const id = deleteBtn.dataset["id"] ?? ""
+    const id = deleteBtn.dataset.id ?? ''
     openDeleteModal(id, listEl)
   }
 }
@@ -210,12 +207,12 @@ function openAddModal(listEl: HTMLElement, inventoryEl: HTMLElement): void {
   panel.querySelector('#cancel-btn')?.addEventListener('click', () => modal.close())
   panel.querySelector('#confirm-btn')?.addEventListener('click', async () => {
     const form = panel.querySelector<HTMLFormElement>('#order-form')
-    if (!form || !form.reportValidity()) return
+    if (!form?.reportValidity()) return
 
     const data = new FormData(form)
     const petId = String(data.get('petId') ?? '')
     const quantity = Number(data.get('quantity'))
-    const status = (data.get('status') as string) as Order['status']
+    const status = data.get('status') as string as Order['status']
 
     const { data: newOrder, error } = await placeOrder({ petId, quantity, status })
     if (error !== null) {

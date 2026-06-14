@@ -18,7 +18,7 @@ let routerContainer: HTMLElement | null = null
 function normalisePath(hash: string): string {
   // Strip leading '#' and ensure leading '/'
   const stripped = hash.startsWith('#') ? hash.slice(1) : hash
-  return stripped.startsWith('/') ? stripped : '/' + stripped
+  return stripped.startsWith('/') ? stripped : `/${stripped}`
 }
 
 function resolve(path: string): void {
@@ -32,7 +32,7 @@ function resolve(path: string): void {
 
   currentPath = path
 
-  const route = routes.find(r => r.path === path)
+  const route = routes.find((r) => r.path === path)
   if (route) {
     currentPage = route.page
     currentPage.mount(routerContainer)

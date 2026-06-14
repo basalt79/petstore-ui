@@ -1,5 +1,5 @@
-import { get, post, del } from '../lib/api'
 import type { ApiResult } from '../lib/api'
+import { del, get, post } from '../lib/api'
 
 export type OrderStatus = 'placed' | 'approved' | 'delivered'
 export type Order = {

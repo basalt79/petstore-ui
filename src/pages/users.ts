@@ -1,9 +1,9 @@
-import { createUser, getUserByName, updateUser, deleteUser, login, logout } from '../api/users'
 import type { User } from '../api/users'
-import { toast } from '../components/toast'
-import { openModal, closeAllModals } from '../components/modal'
-import { buildTable, buildTableSkeleton, buildCardList } from '../components/table'
+import { createUser, deleteUser, getUserByName, login, logout, updateUser } from '../api/users'
+import { closeAllModals, openModal } from '../components/modal'
 import type { Column } from '../components/table'
+import { buildCardList, buildTable, buildTableSkeleton } from '../components/table'
+import { toast } from '../components/toast'
 
 let abortController: AbortController | null = null
 let currentContainer: HTMLElement | null = null
@@ -35,11 +35,7 @@ function removeKnownUsername(username: string): void {
 // ---------------------------------------------------------------------------
 
 function escHtml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
+  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
 const INPUT_CLS =
@@ -203,10 +199,10 @@ function handleListClick(listEl: HTMLElement, e: MouseEvent): void {
   const deleteBtn = target.closest('.delete-user-btn') as HTMLElement | null
 
   if (editBtn) {
-    const username = editBtn.dataset['username'] ?? ''
+    const username = editBtn.dataset.username ?? ''
     openEditModal(username, listEl)
   } else if (deleteBtn) {
-    const username = deleteBtn.dataset['username'] ?? ''
+    const username = deleteBtn.dataset.username ?? ''
     openDeleteModal(username, listEl)
   }
 }
@@ -226,7 +222,7 @@ function openAddModal(listEl: HTMLElement): void {
   panel.querySelector('#cancel-btn')?.addEventListener('click', () => modal.close())
   panel.querySelector('#save-btn')?.addEventListener('click', async () => {
     const form = panel.querySelector<HTMLFormElement>('#user-form')
-    if (!form || !form.reportValidity()) return
+    if (!form?.reportValidity()) return
 
     const data = new FormData(form)
     const username = (data.get('username') as string).trim()
@@ -283,7 +279,7 @@ function openEditModal(username: string, listEl: HTMLElement): void {
 
     panel.querySelector('#save-btn')?.addEventListener('click', async () => {
       const form = panel.querySelector<HTMLFormElement>('#user-form')
-      if (!form || !form.reportValidity()) return
+      if (!form?.reportValidity()) return
 
       const formData = new FormData(form)
       const newUsername = (formData.get('username') as string).trim()

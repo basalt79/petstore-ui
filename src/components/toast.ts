@@ -20,8 +20,7 @@ function show(message: string, type: ToastType): void {
   let colorClasses: string
   switch (type) {
     case 'success':
-      colorClasses =
-        'bg-emerald-500/20 backdrop-blur-md border border-emerald-500/30 text-emerald-300'
+      colorClasses = 'bg-emerald-500/20 backdrop-blur-md border border-emerald-500/30 text-emerald-300'
       break
     case 'error':
       colorClasses = 'bg-rose-500/20 backdrop-blur-md border border-rose-500/30 text-rose-300'

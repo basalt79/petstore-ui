@@ -26,9 +26,7 @@ export function buildTable<T extends Record<string, unknown>>(
       .map((row) => {
         const cells = columns
           .map((col) => {
-            const content = col.render
-              ? col.render(row)
-              : String(row[col.key] ?? '')
+            const content = col.render ? col.render(row) : String(row[col.key] ?? '')
             return `<td class="px-4 py-3">${content}</td>`
           })
           .join('')

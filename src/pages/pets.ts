@@ -1,10 +1,10 @@
-import { getPetsByStatus, getPetById, addPet, updatePet, deletePet, uploadPetImage } from '../api/pets'
 import type { Pet, PetStatus } from '../api/pets'
+import { addPet, deletePet, getPetById, getPetsByStatus, updatePet, uploadPetImage } from '../api/pets'
 import { badge } from '../components/badge'
-import { toast } from '../components/toast'
-import { openModal, closeAllModals } from '../components/modal'
-import { buildTable, buildTableSkeleton, buildCardList } from '../components/table'
+import { closeAllModals, openModal } from '../components/modal'
 import type { Column } from '../components/table'
+import { buildCardList, buildTable, buildTableSkeleton } from '../components/table'
+import { toast } from '../components/toast'
 
 let abortController: AbortController | null = null
 let currentContainer: HTMLElement | null = null
@@ -33,7 +33,8 @@ const columns: Column<Pet>[] = [
   {
     key: 'category',
     header: 'Category',
-    render: (pet) => pet.category ? `<span class="text-white/70">${pet.category.name}</span>` : `<span class="text-white/30">—</span>`,
+    render: (pet) =>
+      pet.category ? `<span class="text-white/70">${pet.category.name}</span>` : `<span class="text-white/30">—</span>`,
   },
   {
     key: 'tags',
@@ -41,7 +42,9 @@ const columns: Column<Pet>[] = [
     render: (pet) => {
       const tags = pet.tags ?? []
       if (tags.length === 0) return `<span class="text-white/30">—</span>`
-      return tags.map((tag) => `<span class="text-xs bg-white/10 rounded px-1.5 py-0.5 mr-1">${tag.name}</span>`).join('')
+      return tags
+        .map((tag) => `<span class="text-xs bg-white/10 rounded px-1.5 py-0.5 mr-1">${tag.name}</span>`)
+        .join('')
     },
   },
   {
@@ -105,11 +108,7 @@ function petFormFooter(): string {
 }
 
 function escHtml(str: string): string {
-  return str
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
+  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 }
 
 // ---------------------------------------------------------------------------
@@ -123,9 +122,12 @@ function parseForm(form: HTMLFormElement): Omit<Pet, 'id'> {
   const tagsStr = (data.get('tags') as string).trim()
   const statusVal = (data.get('status') as string).trim() as PetStatus
 
-  const category = categoryStr ? { id: "0", name: categoryStr } : undefined
+  const category = categoryStr ? { id: '0', name: categoryStr } : undefined
   const tags = tagsStr
-    ? tagsStr.split(',').map((t) => ({ id: "0", name: t.trim() })).filter((t) => t.name.length > 0)
+    ? tagsStr
+        .split(',')
+        .map((t) => ({ id: '0', name: t.trim() }))
+        .filter((t) => t.name.length > 0)
     : []
 
   return { name, category, tags, status: statusVal }
@@ -170,13 +172,13 @@ function handleListClick(listEl: HTMLElement, e: MouseEvent): void {
   const uploadBtn = target.closest('.upload-btn') as HTMLElement | null
 
   if (editBtn) {
-    openEditModal(editBtn.dataset["id"] ?? "", listEl)
+    openEditModal(editBtn.dataset.id ?? '', listEl)
   } else if (deleteBtn) {
-    const id = deleteBtn.dataset["id"] ?? ""
+    const id = deleteBtn.dataset.id ?? ''
     const pet = loadedPets.find((p) => p.id === id)
     openDeleteModal(id, pet?.name ?? String(id), listEl)
   } else if (uploadBtn) {
-    openUploadModal(uploadBtn.dataset["id"] ?? "", listEl)
+    openUploadModal(uploadBtn.dataset.id ?? '', listEl)
   }
 }
 
@@ -195,7 +197,7 @@ function openAddModal(listEl: HTMLElement): void {
   panel.querySelector('#cancel-btn')?.addEventListener('click', () => modal.close())
   panel.querySelector('#save-btn')?.addEventListener('click', async () => {
     const form = panel.querySelector<HTMLFormElement>('#pet-form')
-    if (!form || !form.reportValidity()) return
+    if (!form?.reportValidity()) return
     const petData = parseForm(form)
     const { error } = await addPet(petData)
     if (error !== null) {
@@ -233,9 +235,9 @@ function openEditModal(id: string, listEl: HTMLElement): void {
 
     panel.querySelector('#save-btn')?.addEventListener('click', async () => {
       const form = panel.querySelector<HTMLFormElement>('#pet-form')
-      if (!form || !form.reportValidity()) return
+      if (!form?.reportValidity()) return
       const petData = parseForm(form)
-      const { error: saveError } = await updatePet({ id, ...petData })
+      const { error: saveError } = await updatePet({ id, ...petData, photoBase64: pet.photoBase64 })
       if (saveError !== null) {
         toast.error(saveError)
         return
@@ -362,7 +364,7 @@ export function mount(container: HTMLElement): void {
   filterTabsEl.addEventListener('click', (e) => {
     const btn = (e.target as HTMLElement).closest('.tab-btn') as HTMLElement | null
     if (!btn) return
-    const filter = btn.dataset['filter'] as 'available' | 'pending' | 'sold' | 'all'
+    const filter = btn.dataset.filter as 'available' | 'pending' | 'sold' | 'all'
     if (filter === currentFilter) return
     currentFilter = filter
     filterTabsEl.innerHTML = renderTabs(currentFilter)

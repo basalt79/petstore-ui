@@ -9,8 +9,7 @@ const PRESETS = [
 const INPUT_CLASS =
   'w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/40 focus:bg-white/10'
 
-const PRESET_BASE_CLASS =
-  'text-left text-sm px-3 py-2 rounded-lg border transition-colors'
+const PRESET_BASE_CLASS = 'text-left text-sm px-3 py-2 rounded-lg border transition-colors'
 const PRESET_ACTIVE_CLASS = 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300'
 const PRESET_INACTIVE_CLASS = 'bg-white/5 border-white/10 text-white/70 hover:bg-white/10'
 
@@ -82,7 +81,7 @@ export function createSettingsPanel(): {
 
   function updatePresetHighlights(activeUrl: string): void {
     getPresetButtons().forEach((btn) => {
-      const url = btn.dataset['url'] ?? ''
+      const url = btn.dataset.url ?? ''
       if (url === activeUrl) {
         btn.className = `preset-btn ${PRESET_BASE_CLASS} ${PRESET_ACTIVE_CLASS}`
       } else {
@@ -94,7 +93,7 @@ export function createSettingsPanel(): {
   // --- Event wiring ---
   getPresetButtons().forEach((btn) => {
     btn.addEventListener('click', () => {
-      const url = btn.dataset['url']
+      const url = btn.dataset.url
       if (!url) return
       appState.baseUrl.set(url)
       const urlInput = getCustomUrlInput()

@@ -4,7 +4,7 @@ export type ApiResult<T> = { data: T; error: null } | { data: null; error: strin
 
 // JSON integers larger than Number.MAX_SAFE_INTEGER (2^53-1) lose precision when
 // parsed as JS numbers. Convert any 16+ digit integer value to a string first.
-const LARGE_INT_RE = /([:\[,])\s*(-?\d{16,})(?=[,\}\]\s])/g
+const LARGE_INT_RE = /([:[,])\s*(-?\d{16,})(?=[,}\]\s])/g
 function safeParseJson<T>(text: string): T {
   return JSON.parse(text.replace(LARGE_INT_RE, '$1 "$2"')) as T
 }
@@ -17,11 +17,7 @@ function buildHeaders(includeJson: boolean): HeadersInit {
   return headers
 }
 
-async function request<T>(
-  path: string,
-  init: RequestInit,
-  skipBody = false,
-): Promise<ApiResult<T>> {
+async function request<T>(path: string, init: RequestInit, skipBody = false): Promise<ApiResult<T>> {
   const url = appState.baseUrl.get() + path
   let response: Response
   try {
@@ -85,7 +81,7 @@ export async function postForm<T>(path: string, formData: FormData): Promise<Api
 
 export async function postBinary<T>(path: string, data: ArrayBuffer | Blob): Promise<ApiResult<T>> {
   const url = appState.baseUrl.get() + path
-  const headers = { ...buildHeaders(false) as Record<string, string>, 'Content-Type': 'application/octet-stream' }
+  const headers = { ...(buildHeaders(false) as Record<string, string>), 'Content-Type': 'application/octet-stream' }
   let response: Response
   try {
     response = await fetch(url, { method: 'POST', headers, body: data })
