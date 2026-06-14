@@ -1,7 +1,7 @@
 import { signal } from '../lib/signal'
 
-const DEFAULT_BASE_URL = 'http://localhost:7070/api/v3'
-const DEFAULT_API_KEY = ''
+const DEFAULT_BASE_URL = import.meta.env['VITE_BASE_URL'] as string || 'http://localhost:7070/api/v3'
+const DEFAULT_API_KEY = import.meta.env['VITE_API_KEY'] as string || ''
 
 export const appState = {
   baseUrl: signal<string>(localStorage.getItem('petstore_base_url') ?? DEFAULT_BASE_URL),
