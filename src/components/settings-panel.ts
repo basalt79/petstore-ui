@@ -39,7 +39,8 @@ export function createSettingsPanel(): {
   // --- Drawer ---
   const drawer = document.createElement('div')
   drawer.className =
-    'fixed inset-y-0 right-0 z-30 w-72 bg-white/10 backdrop-blur-xl border-l border-white/15 shadow-2xl text-white flex flex-col p-6 gap-6 transition-transform duration-300 translate-x-full'
+    'fixed inset-y-0 right-0 z-30 w-72 bg-white/10 backdrop-blur-xl border-l border-white/15 shadow-2xl text-white flex flex-col p-6 gap-6 transition-transform duration-300'
+  drawer.style.transform = 'translateX(100%)'
 
   // Build drawer content
   const currentUrl = appState.baseUrl.get()
@@ -142,15 +143,13 @@ export function createSettingsPanel(): {
 
   function open(): void {
     isOpen = true
-    drawer.classList.remove('translate-x-full')
-    drawer.classList.add('translate-x-0')
+    drawer.style.transform = 'translateX(0)'
     backdrop.classList.remove('hidden')
   }
 
   function close(): void {
     isOpen = false
-    drawer.classList.remove('translate-x-0')
-    drawer.classList.add('translate-x-full')
+    drawer.style.transform = 'translateX(100%)'
     backdrop.classList.add('hidden')
   }
 
