@@ -38,7 +38,7 @@ src/
 ├── state/
 │   └── app.ts                # appState.baseUrl + appState.apiKey signals
 ├── api/
-│   ├── pets.ts               # getPetsByStatus / getPetById / addPet / updatePet / deletePet / uploadPetImage
+│   ├── pets.ts               # getPetsByStatus / getPetById / addPet / updatePet / deletePet / uploadPetImage (octet-stream)
 │   ├── store.ts              # getInventory / placeOrder / getOrderById / deleteOrder
 │   └── users.ts              # createUser / getUserByName / updateUser / deleteUser / login / logout
 ├── components/
@@ -106,6 +106,12 @@ The Petstore API has no "list all orders" or "list all users" endpoints.
 | Status: pending | `bg-amber-500/20 text-amber-300 ring-1 ring-amber-500/30` |
 | Status: sold | `bg-rose-500/20 text-rose-300 ring-1 ring-rose-500/30` |
 | Mobile breakpoint | `md` = 768px — below this: off-canvas sidebar, card lists, full-screen modals |
+
+## Pet schema (live backend — check `/openapi`)
+
+- **No `photoUrls`** — replaced by `photoBase64?: string` (single base64 string stored in MongoDB)
+- **`uploadImage` is `application/octet-stream`** — send raw `ArrayBuffer`, not FormData. `postBinary()` in `api.ts` handles this.
+- **`PetStatus` is uppercase from the API** — `AVAILABLE / PENDING / SOLD`. Our internal filter values and form selects stay lowercase (`available / pending / sold`). `badge()` normalises with `.toLowerCase()` before switching. `petFormHtml()` normalises with `.toLowerCase()` when pre-filling the select.
 
 ## Critical gotchas
 
