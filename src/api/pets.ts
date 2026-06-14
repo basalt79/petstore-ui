@@ -1,4 +1,4 @@
-import { get, post, put, del, postBinary } from '../lib/api'
+import { get, post, put, del, postForm } from '../lib/api'
 import type { ApiResult } from '../lib/api'
 
 // Backend returns uppercase (AVAILABLE/PENDING/SOLD); we accept both cases.
@@ -49,7 +49,8 @@ export function deletePet(id: string): Promise<ApiResult<never>> {
   return del(`/pet/${id}`)
 }
 
-export async function uploadPetImage(id: string, file: File): Promise<ApiResult<unknown>> {
-  const buffer = await file.arrayBuffer()
-  return postBinary<unknown>(`/pet/${id}/uploadImage`, buffer)
+export function uploadPetImage(id: string, file: File): Promise<ApiResult<unknown>> {
+  const formData = new FormData()
+  formData.append('file', file)
+  return postForm<unknown>(`/pet/${id}/uploadImage`, formData)
 }
