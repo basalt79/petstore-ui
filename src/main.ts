@@ -166,7 +166,7 @@ const INACTIVE_NAV_CLASS = 'text-white/60 hover:text-white hover:bg-white/10'
 const currentRoute = signal(router.currentPath())
 
 window.addEventListener('hashchange', () => {
-  currentRoute.set(router.currentPath())
+  currentRoute.set(location.hash.replace(/^#/, '') || '/pets')
 })
 
 // Build nav link elements
