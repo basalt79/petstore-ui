@@ -110,7 +110,7 @@ The Petstore API has no "list all orders" or "list all users" endpoints.
 ## Pet schema (live backend — check `/openapi`)
 
 - **No `photoUrls`** — replaced by `photoBase64?: string` (single base64 string stored in MongoDB)
-- **`uploadImage` is `application/octet-stream`** — send raw `ArrayBuffer`, not FormData. `postBinary()` in `api.ts` handles this.
+- **`uploadImage` is `multipart/form-data`, field name `"file"`** — despite the OpenAPI annotation saying `application/octet-stream`, the Javalin handler calls `ctx.uploadedFile("file")` which requires multipart. Uses `postForm()` with `FormData.append('file', file)`.
 - **`PetStatus` is uppercase from the API** — `AVAILABLE / PENDING / SOLD`. Our internal filter values and form selects stay lowercase (`available / pending / sold`). `badge()` normalises with `.toLowerCase()` before switching. `petFormHtml()` normalises with `.toLowerCase()` when pre-filling the select.
 
 ## Critical gotchas
