@@ -1,5 +1,12 @@
 # Petstore Admin UI
 
+[![CI](https://github.com/basalt79/petstore-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/basalt79/petstore-ui/actions/workflows/ci.yml)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06B6D4?logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Node](https://img.shields.io/badge/Node-22-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
+[![No Framework](https://img.shields.io/badge/framework-none-22c55e)](https://developer.mozilla.org/en-US/docs/Web/API)
+
 > A framework-free admin panel for the [Petstore v3 API](https://petstore3.swagger.io/) — built with plain TypeScript, Vite, and Tailwind CSS v4. No React. No Vue. No virtual DOM.
 
 ```
